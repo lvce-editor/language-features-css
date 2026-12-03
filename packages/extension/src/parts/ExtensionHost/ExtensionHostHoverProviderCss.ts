@@ -45,22 +45,21 @@ const getPropertyAtOffset = (
       depth = Math.max(0, depth - 1)
       declarationStart = index + 1
       colon = -1
-    } else if (depth > 0 && char === ':' && colon < 0) {
+    } else if (char === ':' && colon < 0 && depth > 0) {
       colon = index
     } else if (depth > 0 && (char === ';' || char === '\n')) {
       declarationStart = index + 1
       colon = -1
     }
-    if (colon >= 0 && offset >= declarationStart && offset <= colon) {
-      const property = text.slice(declarationStart, colon).trim()
-      const start = text.indexOf(property, declarationStart)
-      if (
-        offset >= start &&
-        offset < start + property.length &&
-        !property.startsWith('--')
-      ) {
-        return property.toLowerCase()
-      }
+    if (colon < 0 || offset < declarationStart || offset > colon) continue
+    const property = text.slice(declarationStart, colon).trim()
+    const start = text.indexOf(property, declarationStart)
+    if (
+      offset >= start &&
+      offset < start + property.length &&
+      !property.startsWith('--')
+    ) {
+      return property.toLowerCase()
     }
   }
   return undefined
