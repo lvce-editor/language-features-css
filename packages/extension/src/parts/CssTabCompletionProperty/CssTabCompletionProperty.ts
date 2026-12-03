@@ -45,11 +45,7 @@ const getFirstWord = (matchingCompletion) => {
   return matchingCompletion.slice(0, colonIndex)
 }
 
-/**
- * @param {string} text
- * @param {number} offset
- */
-export const getTabCompletion = (text, offset) => {
+export const getTabCompletion = (text: string, offset: number) => {
   // console.time('wordMatch')
   const word = getWord(text, offset)
   if (!word) {

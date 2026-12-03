@@ -24,16 +24,16 @@ export const tokenizeCss = (text: string) => {
     const part = text.slice(index)
     switch (state) {
       case TokenizerState.AfterPropertyName:
-        if ((next = part.match(RE_COLON))) {
+        if ((next = RE_COLON.exec(part))) {
           token = TokenType.PropertyColon
           state = TokenizerState.AfterPropertyNameAfterColon
-        } else if ((next = part.match(RE_NEW_LINE))) {
+        } else if ((next = RE_NEW_LINE.exec(part))) {
           token = TokenType.NewLine
           state = TokenizerState.InsideSelector
-        } else if ((next = part.match(RE_CURLY_CLOSE))) {
+        } else if ((next = RE_CURLY_CLOSE.exec(part))) {
           token = TokenType.CurlyClose
           state = TokenizerState.TopLevelContent
-        } else if ((next = part.match(RE_WHITESPACE))) {
+        } else if ((next = RE_WHITESPACE.exec(part))) {
           token = TokenType.Whitespace
           state = TokenizerState.AfterPropertyName
         } else {
@@ -41,10 +41,10 @@ export const tokenizeCss = (text: string) => {
         }
         break
       case TokenizerState.AfterPropertyNameAfterColon:
-        if ((next = part.match(RE_PROPERTY_VALUE))) {
+        if ((next = RE_PROPERTY_VALUE.exec(part))) {
           token = TokenType.PropertyValue
           state = TokenizerState.AfterPropertyValue
-        } else if ((next = part.match(RE_NEW_LINE))) {
+        } else if ((next = RE_NEW_LINE.exec(part))) {
           token = TokenType.NewLine
           state = TokenizerState.InsideSelector
         } else {
@@ -52,10 +52,10 @@ export const tokenizeCss = (text: string) => {
         }
         break
       case TokenizerState.AfterPropertyValue:
-        if ((next = part.match(RE_SEMICOLON))) {
+        if ((next = RE_SEMICOLON.exec(part))) {
           token = TokenType.PropertySemicolon
           state = TokenizerState.InsideSelector
-        } else if ((next = part.match(RE_NEW_LINE))) {
+        } else if ((next = RE_NEW_LINE.exec(part))) {
           token = TokenType.NewLine
           state = TokenizerState.InsideSelector
         } else {
@@ -63,16 +63,16 @@ export const tokenizeCss = (text: string) => {
         }
         break
       case TokenizerState.AfterSelector:
-        if ((next = part.match(RE_WHITESPACE))) {
+        if ((next = RE_WHITESPACE.exec(part))) {
           token = TokenType.Whitespace
           state = TokenizerState.AfterSelector
-        } else if ((next = part.match(RE_CURLY_OPEN))) {
+        } else if ((next = RE_CURLY_OPEN.exec(part))) {
           token = TokenType.CurlyOpen
           state = TokenizerState.InsideSelector
-        } else if ((next = part.match(RE_SELECTOR))) {
+        } else if ((next = RE_SELECTOR.exec(part))) {
           token = TokenType.Selector
           state = TokenizerState.AfterSelector
-        } else if ((next = part.match(RE_CURLY_CLOSE))) {
+        } else if ((next = RE_CURLY_CLOSE.exec(part))) {
           token = TokenType.Text
           state = TokenizerState.AfterSelector
         } else {
@@ -80,31 +80,31 @@ export const tokenizeCss = (text: string) => {
         }
         break
       case TokenizerState.InsideSelector:
-        if ((next = part.match(RE_WHITESPACE))) {
+        if ((next = RE_WHITESPACE.exec(part))) {
           token = TokenType.Whitespace
           state = TokenizerState.InsideSelector
-        } else if ((next = part.match(RE_PROPERTY_NAME))) {
+        } else if ((next = RE_PROPERTY_NAME.exec(part))) {
           token = TokenType.PropertyName
           state = TokenizerState.AfterPropertyName
-        } else if ((next = part.match(RE_CURLY_CLOSE))) {
+        } else if ((next = RE_CURLY_CLOSE.exec(part))) {
           token = TokenType.CurlyClose
           state = TokenizerState.TopLevelContent
-        } else if ((next = part.match(RE_NEW_LINE))) {
+        } else if ((next = RE_NEW_LINE.exec(part))) {
           token = TokenType.NewLine
         } else {
           throw new Error('no')
         }
         break
       case TokenizerState.TopLevelContent:
-        if ((next = part.match(RE_IMPORT))) {
+        if ((next = RE_IMPORT.exec(part))) {
           token = TokenType.Text
-        } else if ((next = part.match(RE_SELECTOR))) {
+        } else if ((next = RE_SELECTOR.exec(part))) {
           token = TokenType.Selector
           state = TokenizerState.AfterSelector
-        } else if ((next = part.match(RE_WHITESPACE))) {
+        } else if ((next = RE_WHITESPACE.exec(part))) {
           token = TokenType.Whitespace
           state = TokenizerState.TopLevelContent
-        } else if ((next = part.match(RE_NEW_LINE))) {
+        } else if ((next = RE_NEW_LINE.exec(part))) {
           token = TokenType.NewLine
           state = TokenizerState.TopLevelContent
         } else {

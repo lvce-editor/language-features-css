@@ -65,7 +65,7 @@ test('extension completion provider forwards the document and offset', async () 
   const text = 'h1 {\n  displ'
   const completions =
     await ExtensionHostCompletionProviderCss.provideCompletions(
-      { text } as any,
+      { languageId: 'css', text, uri: 'file:///test.css' },
       text.length,
     )
   expect(completions.map((item) => item.label)).toContain('display')

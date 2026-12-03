@@ -4,9 +4,9 @@ import * as GetTokenAtOffset from '../GetTokenAtOffset/GetTokenAtOffset.ts'
 import { tokenizeCss } from '../TokenizeCss/TokenizeCss.ts'
 
 /**
- * @param {string} text
- * @param {number} offset
- */
+@param {string} text
+@param {number} offset
+*/
 export const cssTabCompletion = (text, offset) => {
   // console.time('tokenize')
   const tokens = tokenizeCss(text)
@@ -18,10 +18,10 @@ export const cssTabCompletion = (text, offset) => {
     case TokenType.PropertyName:
       return CssTabCompletionProperty.getTabCompletion(text, offset)
     case TokenType.PropertyValue: {
-      if (text[offset - 1] !== '!') {
-        return undefined
-      }
-      if (/^important\b/i.test(text.slice(offset))) {
+      if (
+        text[offset - 1] !== '!' ||
+        /^important\b/i.test(text.slice(offset))
+      ) {
         return undefined
       }
       return {

@@ -21,19 +21,13 @@ const toSnippet = (propertyName) => {
 
 const NULL_COMPLETIONS = []
 
-/**
- *
- * @param {string} text
- * @param {number} offset
- * @returns {any[]}
- */
-export const cssCompletion = (text, offset) => {
+export const cssCompletion = (text: string, offset: number) => {
   const parsed = tokenizeCss(text)
-  const nodeAtOffset: any = FindNodeAtOffset.findNodeAtOffset(parsed, offset)
-  const nodeIndex = parsed.indexOf(nodeAtOffset)
+  const nodeAtOffset = FindNodeAtOffset.findNodeAtOffset(parsed, offset)
   if (!nodeAtOffset) {
     return NULL_COMPLETIONS
   }
+  const nodeIndex = parsed.indexOf(nodeAtOffset)
   let blockDepth = 0
   for (const node of parsed) {
     if (node.offset > offset) {
