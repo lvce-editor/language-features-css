@@ -14,6 +14,7 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
+    "@jest/globals": "30.2.0",
     "@lvce-editor/api": "^8.75.0"
   },
   "jest": {
