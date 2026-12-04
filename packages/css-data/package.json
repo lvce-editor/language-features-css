@@ -15,5 +15,8 @@
   "description": "CSS property and value data",
   "jest": {
     "injectGlobals": false
+  },
+  "devDependencies": {
+    "@jest/globals": "30.2.0"
   }
 }
