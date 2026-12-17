@@ -79,10 +79,7 @@ declare global {
     readonly toBeVisible: () => Promise<void>
     readonly toHaveCount: (count: number) => Promise<void>
     readonly toHaveText: (text: string) => Promise<void>
-    readonly toHaveAttribute: (
-      key: string,
-      value: string | null,
-    ) => Promise<void>
+    readonly toHaveAttribute: (key: string, value: string | null) => Promise<void>
     readonly toHaveClass: (className: string) => Promise<void>
     readonly toBeFocused: () => Promise<void>
     readonly toHaveCSS: (key: string, value: string) => Promise<void>

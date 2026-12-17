@@ -2,11 +2,9 @@ import { getMatchingCompletion } from '../GetMatchingCompletion/GetMatchingCompl
 
 const isAsciiDigit = (code: number): boolean => code >= 48 && code <= 57
 
-const isAsciiLetter = (code: number): boolean =>
-  (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+const isAsciiLetter = (code: number): boolean => (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
 
-const isWordCharacter = (code: number): boolean =>
-  isAsciiDigit(code) || isAsciiLetter(code) || code === 45
+const isWordCharacter = (code: number): boolean => isAsciiDigit(code) || isAsciiLetter(code) || code === 45
 
 const getWord = (text: string, offset: number): string => {
   let start = offset
@@ -16,14 +14,9 @@ const getWord = (text: string, offset: number): string => {
   return text.slice(start, offset)
 }
 
-const parseNumericWord = (
-  word: string,
-): readonly [string, number] | undefined => {
+const parseNumericWord = (word: string): readonly [string, number] | undefined => {
   let splitIndex = word.length
-  while (
-    splitIndex > 0 &&
-    isAsciiDigit(word.codePointAt(splitIndex - 1) ?? 0)
-  ) {
+  while (splitIndex > 0 && isAsciiDigit(word.codePointAt(splitIndex - 1) ?? 0)) {
     splitIndex--
   }
   if (splitIndex === 0 || splitIndex === word.length) {

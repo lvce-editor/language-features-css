@@ -18,10 +18,7 @@ export const cssTabCompletion = (text, offset) => {
     case TokenType.PropertyName:
       return CssTabCompletionProperty.getTabCompletion(text, offset)
     case TokenType.PropertyValue: {
-      if (
-        text[offset - 1] !== '!' ||
-        /^important\b/i.test(text.slice(offset))
-      ) {
+      if (text[offset - 1] !== '!' || /^important\b/i.test(text.slice(offset))) {
         return undefined
       }
       return {

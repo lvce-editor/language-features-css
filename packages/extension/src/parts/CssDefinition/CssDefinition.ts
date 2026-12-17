@@ -12,12 +12,7 @@ const maskComment = (text: string, chars: string[], start: number): number => {
   return text.length
 }
 
-const maskString = (
-  text: string,
-  chars: string[],
-  start: number,
-  quote: string,
-): number => {
+const maskString = (text: string, chars: string[], start: number, quote: string): number => {
   chars[start] = ' '
   for (let index = start + 1; index < text.length; index++) {
     const char = text[index]
@@ -84,9 +79,7 @@ export const getDefinition = (uri: string, text: string, offset: number) => {
   }
 
   const braceDepths = getBraceDepths(source)
-  const declaration = getDeclarations(source, braceDepths).find(
-    (item) => item.name === name,
-  )
+  const declaration = getDeclarations(source, braceDepths).find((item) => item.name === name)
   if (declaration) {
     return {
       endOffset: declaration.endOffset,
@@ -114,10 +107,7 @@ export interface ReferenceLocation {
   readonly uri: string
 }
 
-const getCustomPropertyAtOffset = (
-  source: string,
-  offset: number,
-): string | undefined => {
+const getCustomPropertyAtOffset = (source: string, offset: number): string | undefined => {
   const patterns = [/\bvar\s*\(\s*(--[\w-]+)/gi, /(?:^|[;{])\s*(--[\w-]+)\s*:/g]
   for (const pattern of patterns) {
     let match: RegExpExecArray | null
@@ -132,10 +122,7 @@ const getCustomPropertyAtOffset = (
   return undefined
 }
 
-const getDeclarations = (
-  source: string,
-  braceDepths: Uint32Array,
-): readonly CustomPropertyOccurrence[] => {
+const getDeclarations = (source: string, braceDepths: Uint32Array): readonly CustomPropertyOccurrence[] => {
   const declarations: CustomPropertyOccurrence[] = []
   const pattern = /(?:^|[;{])\s*(--[\w-]+)\s*:/g
   let match: RegExpExecArray | null
@@ -152,9 +139,7 @@ const getDeclarations = (
   return declarations
 }
 
-const getVariableReferences = (
-  source: string,
-): readonly CustomPropertyOccurrence[] => {
+const getVariableReferences = (source: string): readonly CustomPropertyOccurrence[] => {
   const references: CustomPropertyOccurrence[] = []
   const pattern = /\bvar\s*\(\s*(--[\w-]+)/gi
   let match: RegExpExecArray | null
@@ -179,10 +164,7 @@ export const getReferences = (uri: string, text: string, offset: number) => {
     return []
   }
   const braceDepths = getBraceDepths(source)
-  const occurrences = [
-    ...getDeclarations(source, braceDepths),
-    ...getVariableReferences(source),
-  ]
+  const occurrences = [...getDeclarations(source, braceDepths), ...getVariableReferences(source)]
     .filter((occurrence) => occurrence.name === name)
     .toSorted((left, right) => left.startOffset - right.startOffset)
   const lines = text.split('\n')
@@ -190,19 +172,13 @@ export const getReferences = (uri: string, text: string, offset: number) => {
   let rowIndex = 0
   let lineStart = 0
   for (const occurrence of occurrences) {
-    while (
-      rowIndex < lines.length - 1 &&
-      occurrence.startOffset >= lineStart + lines[rowIndex].length + 1
-    ) {
+    while (rowIndex < lines.length - 1 && occurrence.startOffset >= lineStart + lines[rowIndex].length + 1) {
       lineStart += lines[rowIndex].length + 1
       rowIndex++
     }
     const lineText = lines[rowIndex]
     const lineEnd = lineStart + lineText.length
-    if (
-      occurrence.startOffset >= lineStart &&
-      occurrence.endOffset <= lineEnd
-    ) {
+    if (occurrence.startOffset >= lineStart && occurrence.endOffset <= lineEnd) {
       references.push({
         endColumnIndex: occurrence.endOffset - lineStart,
         endOffset: occurrence.endOffset,

@@ -51,11 +51,7 @@ export const cssCompletion = (text: string, offset: number) => {
     case TokenType.PropertyName:
       return GetPropertyNameCompletions.getPropertyNameCompletions()
     case TokenType.PropertyValue:
-      return GetPropertyValueCompletions.getPropertyValueCompletions(
-        text,
-        parsed,
-        nodeIndex,
-      )
+      return GetPropertyValueCompletions.getPropertyValueCompletions(text, parsed, nodeIndex)
     default:
       return NULL_COMPLETIONS
   }

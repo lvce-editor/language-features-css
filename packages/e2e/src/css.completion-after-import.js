@@ -1,18 +1,8 @@
 export const name = 'css.completion-after-import'
 
-export const test = async ({
-  FileSystem,
-  Workspace,
-  Main,
-  Editor,
-  Locator,
-  expect,
-}) => {
+export const test = async ({ FileSystem, Workspace, Main, Editor, Locator, expect }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await FileSystem.writeFile(
-    `${tmpDir}/test.css`,
-    "@import 'tailwindcss'\n\nbody {\n  backg\n}",
-  )
+  await FileSystem.writeFile(`${tmpDir}/test.css`, "@import 'tailwindcss'\n\nbody {\n  backg\n}")
   await Workspace.setPath(tmpDir)
   await Main.openUri(`${tmpDir}/test.css`)
   await Editor.setCursor(3, 7)

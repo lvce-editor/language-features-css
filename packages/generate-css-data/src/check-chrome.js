@@ -37,25 +37,18 @@ const removeDuplicateAndAliasProperties = (properties) => {
 const getChromeProperties = async () => {
   const chromeData = await getChromeData()
   const properties = chromeData.map(toProperty)
-  const propertiesWithoutDuplicates =
-    removeDuplicateAndAliasProperties(properties)
+  const propertiesWithoutDuplicates = removeDuplicateAndAliasProperties(properties)
   return propertiesWithoutDuplicates
 }
 
 const getIgnoredProperties = async () => {
-  const ignoredRaw = await fs.promises.readFile(
-    join(root, 'packages', 'generate-css-data', 'src', './deprecated.json'),
-    'utf-8',
-  )
+  const ignoredRaw = await fs.promises.readFile(join(root, 'packages', 'generate-css-data', 'src', './deprecated.json'), 'utf-8')
   const ignored = JSON.parse(ignoredRaw).map((value) => value.name)
   return new Set(ignored)
 }
 
 const getTestedProperties = async () => {
-  const text = await fs.promises.readFile(
-    join(root, 'packages/css-data/test/css-properties.test.js'),
-    'utf-8',
-  )
+  const text = await fs.promises.readFile(join(root, 'packages/css-data/test/css-properties.test.js'), 'utf-8')
   const strings = Array.from(text.matchAll(/test\('(.*?)'/g), (x) => x[1])
   return new Set(strings)
 }
@@ -69,17 +62,11 @@ const checkNormalProperties = async () => {
   const ignoredProperties = await getIgnoredProperties()
   const testedProperties = await getTestedProperties()
   for (const property of chromeProperties) {
-    if (
-      !testedProperties.has(property.name) &&
-      !ignoredProperties.has(property.name) &&
-      !isWebkit(property.name)
-    ) {
+    if (!testedProperties.has(property.name) && !ignoredProperties.has(property.name) && !isWebkit(property.name)) {
       console.warn(`missing property: ${property.name}`)
     }
   }
-  const chromePropertySet = new Set(
-    chromeProperties.map((property) => property.name),
-  )
+  const chromePropertySet = new Set(chromeProperties.map((property) => property.name))
   for (const testedProperty of testedProperties) {
     if (!chromePropertySet.has(testedProperty)) {
       console.warn(`unknown property: ${testedProperty}`)

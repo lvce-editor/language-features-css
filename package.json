@@ -24,7 +24,7 @@
   "type": "module",
   "devDependencies": {
     "@lvce-editor/api": "^8.75.0",
-    "@lvce-editor/eslint-config": "^19.1.0",
+    "@lvce-editor/eslint-config": "^19.4.0",
     "@lvce-editor/server": "^0.121.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.0.9",
@@ -35,6 +35,7 @@
     "typescript": "^6.0.0"
   },
   "prettier": {
+    "printWidth": 150,
     "semi": false,
     "singleQuote": true
   }
