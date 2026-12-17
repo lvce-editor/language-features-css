@@ -43,12 +43,7 @@ test('unfinished property name', () => {
 })
 
 test('multiple class selectors', () => {
-  expectTokenize(`.class.class.class {}`).toEqual(
-    TokenType.Selector,
-    TokenType.Whitespace,
-    TokenType.CurlyOpen,
-    TokenType.CurlyClose,
-  )
+  expectTokenize(`.class.class.class {}`).toEqual(TokenType.Selector, TokenType.Whitespace, TokenType.CurlyOpen, TokenType.CurlyClose)
 })
 
 test('unfinished second property name', () => {
@@ -97,12 +92,7 @@ test('partial', () => {
 })
 
 test('class selector', () => {
-  expectTokenize(`.Editor {}`).toEqual(
-    TokenType.Selector,
-    TokenType.Whitespace,
-    TokenType.CurlyOpen,
-    TokenType.CurlyClose,
-  )
+  expectTokenize(`.Editor {}`).toEqual(TokenType.Selector, TokenType.Whitespace, TokenType.CurlyOpen, TokenType.CurlyClose)
 })
 
 test('class selector and abbreviation', () => {
@@ -121,12 +111,7 @@ test('class selector and abbreviation', () => {
 })
 
 test('id selector', () => {
-  expectTokenize(`#a {}`).toEqual(
-    TokenType.Selector,
-    TokenType.Whitespace,
-    TokenType.CurlyOpen,
-    TokenType.CurlyClose,
-  )
+  expectTokenize(`#a {}`).toEqual(TokenType.Selector, TokenType.Whitespace, TokenType.CurlyOpen, TokenType.CurlyClose)
 })
 
 test('curly bracket directly after selector', () => {
@@ -183,9 +168,5 @@ test('unfinished property with colon', () => {
 })
 
 test('stray closing curly bracket', () => {
-  expectTokenize(`h1 }`).toEqual(
-    TokenType.Selector,
-    TokenType.Whitespace,
-    TokenType.Text,
-  )
+  expectTokenize(`h1 }`).toEqual(TokenType.Selector, TokenType.Whitespace, TokenType.Text)
 })

@@ -7,11 +7,7 @@ const expectTabCompletion = (text) => ({
     text = text.replace('|', '')
     const result = CssTabCompletion.cssTabCompletion(text, cursorIndex)
     const resultText =
-      result === undefined
-        ? result
-        : text.slice(0, result.offset) +
-          result.inserted.replace('$0', '|') +
-          text.slice(result.offset + result.deleted)
+      result === undefined ? result : text.slice(0, result.offset) + result.inserted.replace('$0', '|') + text.slice(result.offset + result.deleted)
     expect(resultText).toEqual(expectedText)
   },
 })

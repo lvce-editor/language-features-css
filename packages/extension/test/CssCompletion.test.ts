@@ -15,11 +15,7 @@ ${blankIndent}
   grid-template-columns: 1fr min(1024px, 100%) 1fr;
 }`
 
-test.each([
-  "@import 'tailwindcss'",
-  "@import 'tailwindcss';",
-  '@import url("theme.css") screen;',
-])('completions after %s', (prefix) => {
+test.each(["@import 'tailwindcss'", "@import 'tailwindcss';", '@import url("theme.css") screen;'])('completions after %s', (prefix) => {
   const text = `${prefix}\n\nbody {\n  backg\n}`
   const offset = text.indexOf('backg') + 5
   const labels = cssCompletion(text, offset).map((item) => item.label)
@@ -56,28 +52,19 @@ test.each([
   ['after completed declaration', 'h1 {\n  color: red;', 18],
   ['after property prefix', 'h1 {\n  displ', 13],
 ])('%s offers property names', (_name, text, offset) => {
-  expect(cssCompletion(text, offset).map((item) => item.label)).toContain(
-    'display',
-  )
+  expect(cssCompletion(text, offset).map((item) => item.label)).toContain('display')
 })
 
 test('extension completion provider forwards the document and offset', async () => {
   const text = 'h1 {\n  displ'
-  const completions =
-    await ExtensionHostCompletionProviderCss.provideCompletions(
-      { languageId: 'css', text, uri: 'file:///test.css' },
-      text.length,
-    )
+  const completions = await ExtensionHostCompletionProviderCss.provideCompletions({ languageId: 'css', text, uri: 'file:///test.css' }, text.length)
   expect(completions.map((item) => item.label)).toContain('display')
 })
 
-test.each(['h1', 'h1 {\n  color: red'])(
-  '%s does not suggest properties outside declarations',
-  (text) => {
-    const labels = cssCompletion(text, text.length).map((item) => item.label)
-    expect(labels).not.toContain('display')
-  },
-)
+test.each(['h1', 'h1 {\n  color: red'])('%s does not suggest properties outside declarations', (text) => {
+  const labels = cssCompletion(text, text.length).map((item) => item.label)
+  expect(labels).not.toContain('display')
+})
 
 test('display value completions', () => {
   const text = `h1 {\n  display: \n}`
@@ -115,9 +102,7 @@ test('display value completions', () => {
   ])
   expect(new Set(labels).size).toBe(labels.length)
   expect(completions.every((item) => item.kind === 2)).toBe(true)
-  expect(completions.map((item) => item.snippet)).toEqual(
-    labels.map((label) => `${label};`),
-  )
+  expect(completions.map((item) => item.snippet)).toEqual(labels.map((label) => `${label};`))
 })
 
 test('partial display value completions', () => {

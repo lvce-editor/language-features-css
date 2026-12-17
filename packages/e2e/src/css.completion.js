@@ -1,14 +1,6 @@
 export const name = 'css.completion'
 
-export const test = async ({
-  FileSystem,
-  Workspace,
-  Main,
-  Editor,
-  KeyBoard,
-  Locator,
-  expect,
-}) => {
+export const test = async ({ FileSystem, Workspace, Main, Editor, KeyBoard, Locator, expect }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `h1 {\n  display: no\n}`)
@@ -44,7 +36,5 @@ ${blankIndent}
   await Editor.type('display')
   await KeyBoard.press('Enter')
   const insertedDeclaration = 'display: '
-  await Editor.shouldHaveText(
-    `:root {\n  --red: red;\n}\nh1 {\n  color: var(--red);\n  ${insertedDeclaration}\n}`,
-  )
+  await Editor.shouldHaveText(`:root {\n  --red: red;\n}\nh1 {\n  color: var(--red);\n  ${insertedDeclaration}\n}`)
 }

@@ -8,9 +8,6 @@ interface TextDocument {
   readonly text: string
 }
 
-export const provideTabCompletion = (
-  textDocument: TextDocument,
-  offset: number,
-) => {
+export const provideTabCompletion = (textDocument: TextDocument, offset: number) => {
   return CssTabCompletion.cssTabCompletion(textDocument.text, offset)
 }

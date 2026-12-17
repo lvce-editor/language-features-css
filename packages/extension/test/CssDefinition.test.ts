@@ -24,17 +24,12 @@ test('finds a custom property declaration in the same file', () => {
 })
 
 test('requires an exact custom property name', () => {
-  const text =
-    '.a { --color: red; } .b { --color-dark: black; } h1 { color: var(--color); }'
-  expect(getReferenceDefinition(text, '--color', 2)?.startOffset).toBe(
-    text.indexOf('--color:'),
-  )
+  const text = '.a { --color: red; } .b { --color-dark: black; } h1 { color: var(--color); }'
+  expect(getReferenceDefinition(text, '--color', 2)?.startOffset).toBe(text.indexOf('--color:'))
 })
 
 test('returns no definition when the variable is undeclared', () => {
-  expect(
-    getReferenceDefinition('h1 { color: var(--missing); }', '--missing'),
-  ).toBeUndefined()
+  expect(getReferenceDefinition('h1 { color: var(--missing); }', '--missing')).toBeUndefined()
 })
 
 test('supports cursor positions at both ends of the variable name', () => {
@@ -46,9 +41,7 @@ test('supports cursor positions at both ends of the variable name', () => {
     startOffset: declarationStart,
     uri: 'file:///test.css',
   })
-  expect(
-    getDefinition('file:///test.css', text, referenceStart + '--color'.length),
-  ).toEqual({
+  expect(getDefinition('file:///test.css', text, referenceStart + '--color'.length)).toEqual({
     endOffset: declarationStart + '--color'.length,
     startOffset: declarationStart,
     uri: 'file:///test.css',
@@ -56,15 +49,11 @@ test('supports cursor positions at both ends of the variable name', () => {
 })
 
 test('ignores declarations and references in comments and strings', () => {
-  const text =
-    '/* --color: red; */ .a { content: "var(--color)"; } h1 { color: var(--color); }'
+  const text = '/* --color: red; */ .a { content: "var(--color)"; } h1 { color: var(--color); }'
   expect(getReferenceDefinition(text, '--color', 1)).toBeUndefined()
 })
 
 test('uses the first matching declaration when a name is declared more than once', () => {
-  const text =
-    '.a { --color: red; } .b { --color: blue; } h1 { color: var(--color); }'
-  expect(getReferenceDefinition(text, '--color', 2)?.startOffset).toBe(
-    text.indexOf('--color:'),
-  )
+  const text = '.a { --color: red; } .b { --color: blue; } h1 { color: var(--color); }'
+  expect(getReferenceDefinition(text, '--color', 2)?.startOffset).toBe(text.indexOf('--color:'))
 })

@@ -9,7 +9,4 @@ const outDir = join(extension, 'dist')
 fs.rmSync(outDir, { recursive: true, force: true })
 fs.mkdirSync(outDir, { recursive: true })
 
-await bundleJs(
-  join(extension, 'src', 'languageFeaturesCssMain.ts'),
-  join(outDir, 'languageFeaturesCssMain.js'),
-)
+await bundleJs(join(extension, 'src', 'languageFeaturesCssMain.ts'), join(outDir, 'languageFeaturesCssMain.js'))

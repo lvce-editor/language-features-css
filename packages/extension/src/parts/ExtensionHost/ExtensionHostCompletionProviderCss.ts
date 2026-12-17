@@ -7,9 +7,6 @@ export const languageId = 'css'
 
 export const triggerCharacters = []
 
-export const provideCompletions: CompletionProvider['provideCompletions'] = (
-  textDocument,
-  offset,
-) => {
+export const provideCompletions: CompletionProvider['provideCompletions'] = (textDocument, offset) => {
   return CssCompletion.cssCompletion(textDocument.text, offset)
 }

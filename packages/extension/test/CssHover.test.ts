@@ -4,9 +4,7 @@ import { provideHover } from '../src/parts/ExtensionHost/ExtensionHostHoverProvi
 describe('css hover provider', () => {
   test('returns documentation for a hyphenated declaration property', () => {
     const text = 'h1 {\n  grid-template-columns: 1fr;\n}'
-    expect(
-      provideHover({ text }, text.indexOf('template') + 2)?.documentation,
-    ).toContain('track sizing')
+    expect(provideHover({ text }, text.indexOf('template') + 2)?.documentation).toContain('track sizing')
   })
 
   test.each([

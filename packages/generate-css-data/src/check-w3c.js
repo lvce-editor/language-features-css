@@ -127,10 +127,7 @@ const downloadFile = async ({ url, to }) => {
 
 const downloadData = async () => {
   if (existsSync(join(root, '.tmp', 'w3c-commitHash'))) {
-    const existingCommitHash = readFileSync(
-      join(root, '.tmp', 'w3c-commitHash'),
-      'utf8',
-    )
+    const existingCommitHash = readFileSync(join(root, '.tmp', 'w3c-commitHash'), 'utf8')
     if (existingCommitHash !== commit) {
       await rm(join(root, '.tmp'), { recursive: true })
     }
@@ -228,10 +225,7 @@ const combineProperties = async () => {
 }
 
 const getTestedProperties = async () => {
-  const text = await readFile(
-    join(root, 'packages/css-data/test/css-properties.test.js'),
-    'utf-8',
-  )
+  const text = await readFile(join(root, 'packages/css-data/test/css-properties.test.js'), 'utf-8')
   const strings = Array.from(text.matchAll(/test\('(.*?)'/g), (x) => x[1])
   return new Set(strings)
 }
@@ -252,14 +246,10 @@ const checkProperties = async () => {
   const testedProperties = await getTestedProperties()
   for (const property of combinedProperties) {
     if (!testedProperties.has(property.name) && !isWebkit(property.name)) {
-      console.warn(
-        `missing property: ${property.name}, defined in spec ${property.source}`,
-      )
+      console.warn(`missing property: ${property.name}, defined in spec ${property.source}`)
     }
   }
-  const combinedPropertySet = new Set(
-    combinedProperties.map((property) => property.name),
-  )
+  const combinedPropertySet = new Set(combinedProperties.map((property) => property.name))
   for (const testedProperty of testedProperties) {
     if (!combinedPropertySet.has(testedProperty)) {
       console.warn(`unknown property: ${testedProperty}`)

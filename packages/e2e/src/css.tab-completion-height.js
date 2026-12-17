@@ -4,14 +4,7 @@ const trimLines = (string) => {
 
 export const name = 'css.tab-completion-height'
 
-export const test = async ({
-  FileSystem,
-  Workspace,
-  Main,
-  Locator,
-  Editor,
-  expect,
-}) => {
+export const test = async ({ FileSystem, Workspace, Main, Locator, Editor, expect }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(

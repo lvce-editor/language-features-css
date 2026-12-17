@@ -2,14 +2,7 @@ const trimLines = (string) => string.split('\n').join('')
 
 export const name = 'css.tab-completion-important'
 
-export const test = async ({
-  FileSystem,
-  Workspace,
-  Main,
-  Locator,
-  Editor,
-  expect,
-}) => {
+export const test = async ({ FileSystem, Workspace, Main, Locator, Editor, expect }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `h1 {\n  color: red !\n}`)
   await Workspace.setPath(tmpDir)

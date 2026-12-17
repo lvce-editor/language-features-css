@@ -1,14 +1,6 @@
 export const name = 'css.completion-gap-priority'
 
-export const test = async ({
-  FileSystem,
-  Workspace,
-  Main,
-  Editor,
-  KeyBoard,
-  Locator,
-  expect,
-}) => {
+export const test = async ({ FileSystem, Workspace, Main, Editor, KeyBoard, Locator, expect }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/initial.css`, 'div {\n  ga\n}')
   await FileSystem.writeFile(`${tmpDir}/filtered.css`, 'div {\n  g\n}')
@@ -22,9 +14,7 @@ export const test = async ({
   const completionItems = completions.locator('.EditorCompletionItem')
   await expect(completions).toBeVisible()
   await expect(completionItems.nth(0)).toHaveText('gap')
-  await expect(completionItems.nth(0)).toHaveClass(
-    'EditorCompletionItemFocused',
-  )
+  await expect(completionItems.nth(0)).toHaveClass('EditorCompletionItemFocused')
   await KeyBoard.press('Enter')
   await Editor.shouldHaveText('div {\n  gap: \n}')
 
@@ -36,27 +26,20 @@ export const test = async ({
 
   await expect(completions).toBeVisible()
   await expect(completionItems.nth(0)).toHaveText('gap')
-  await expect(completionItems.nth(0)).toHaveClass(
-    'EditorCompletionItemFocused',
-  )
+  await expect(completionItems.nth(0)).toHaveClass('EditorCompletionItemFocused')
   await KeyBoard.press('Enter')
   await Editor.shouldHaveText('div {\n  gap: \n}')
 
   for (const property of ['gap', 'column-gap', 'row-gap']) {
     const filename = `${property}.css`
-    await FileSystem.writeFile(
-      `${tmpDir}/${filename}`,
-      `div {\n  ${property}\n}`,
-    )
+    await FileSystem.writeFile(`${tmpDir}/${filename}`, `div {\n  ${property}\n}`)
     await Main.openUri(`${tmpDir}/${filename}`)
     await Editor.setCursor(1, property.length + 2)
     await Editor.openCompletion()
 
     await expect(completions).toBeVisible()
     await expect(completionItems.nth(0)).toHaveText(property)
-    await expect(completionItems.nth(0)).toHaveClass(
-      'EditorCompletionItemFocused',
-    )
+    await expect(completionItems.nth(0)).toHaveClass('EditorCompletionItemFocused')
     await KeyBoard.press('Enter')
     await Editor.shouldHaveText(`div {\n  ${property}: \n}`)
   }

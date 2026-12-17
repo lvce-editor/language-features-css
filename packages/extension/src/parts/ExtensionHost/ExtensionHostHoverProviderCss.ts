@@ -2,10 +2,7 @@ import { cssProperties } from '../CssProperties/CssProperties.ts'
 import { cssPropertyDocumentation } from '../CssProperties/CssPropertyDocumentation.ts'
 
 /* eslint sonarjs/cognitive-complexity: off -- Keeping the scan in one pass avoids building a second token stream for hover. */
-const getPropertyAtOffset = (
-  text: string,
-  offset: number,
-): string | undefined => {
+const getPropertyAtOffset = (text: string, offset: number): string | undefined => {
   // Find CSS declaration names with a small state machine so braces and colons in
   // comments, strings, selectors, and values cannot produce false matches.
   let inComment = false
@@ -54,11 +51,7 @@ const getPropertyAtOffset = (
     if (colon < 0 || offset < declarationStart || offset > colon) continue
     const property = text.slice(declarationStart, colon).trim()
     const start = text.indexOf(property, declarationStart)
-    if (
-      offset >= start &&
-      offset < start + property.length &&
-      !property.startsWith('--')
-    ) {
+    if (offset >= start && offset < start + property.length && !property.startsWith('--')) {
       return property.toLowerCase()
     }
   }
@@ -67,8 +60,7 @@ const getPropertyAtOffset = (
 
 export const provideHover = (document: { text: string }, offset: number) => {
   const property = getPropertyAtOffset(document.text, offset)
-  const documentation =
-    property && cssProperties[property] && cssPropertyDocumentation[property]
+  const documentation = property && cssProperties[property] && cssPropertyDocumentation[property]
   if (!documentation) return undefined
   return {
     documentation: `${documentation}\n\n[MDN](https://developer.mozilla.org/docs/Web/CSS/${property})`,
