@@ -22,7 +22,7 @@ test.each(["@import 'tailwindcss'", "@import 'tailwindcss';", '@import url("them
   expect(labels).toContain('background')
   expect(labels).toContain('background-color')
   const tabText = text.replace('backg', 'bg')
-  expect(cssTabCompletion(tabText, offset - 3)).toEqual({
+  expect(cssTabCompletion(tabText, offset - 3)).toStrictEqual({
     deleted: 2,
     inserted: 'background: $0;',
     offset: offset - 5,
@@ -71,7 +71,7 @@ test('display value completions', () => {
   const completions = cssCompletion(text, text.indexOf('\n}'))
   const labels = completions.map((item) => item.label)
 
-  expect(labels).toEqual([
+  expect(labels).toStrictEqual([
     'none',
     'contents',
     'inline',
@@ -102,7 +102,7 @@ test('display value completions', () => {
   ])
   expect(new Set(labels).size).toBe(labels.length)
   expect(completions.every((item) => item.kind === 2)).toBe(true)
-  expect(completions.map((item) => item.snippet)).toEqual(labels.map((label) => `${label};`))
+  expect(completions.map((item) => item.snippet)).toStrictEqual(labels.map((label) => `${label};`))
 })
 
 test('partial display value completions', () => {

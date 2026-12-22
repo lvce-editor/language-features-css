@@ -16,7 +16,7 @@ test('finds a custom property declaration in the same file', () => {
   const result = getReferenceDefinition(text, '--color', 1)
   const startOffset = text.indexOf('--color')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     endOffset: startOffset + '--color'.length,
     startOffset,
     uri: 'file:///test.css',
@@ -36,12 +36,12 @@ test('supports cursor positions at both ends of the variable name', () => {
   const text = ':root { --color: red; } h1 { color: var(--color); }'
   const referenceStart = text.lastIndexOf('--color')
   const declarationStart = text.indexOf('--color')
-  expect(getDefinition('file:///test.css', text, referenceStart)).toEqual({
+  expect(getDefinition('file:///test.css', text, referenceStart)).toStrictEqual({
     endOffset: declarationStart + '--color'.length,
     startOffset: declarationStart,
     uri: 'file:///test.css',
   })
-  expect(getDefinition('file:///test.css', text, referenceStart + '--color'.length)).toEqual({
+  expect(getDefinition('file:///test.css', text, referenceStart + '--color'.length)).toStrictEqual({
     endOffset: declarationStart + '--color'.length,
     startOffset: declarationStart,
     uri: 'file:///test.css',

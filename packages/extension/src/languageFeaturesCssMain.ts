@@ -33,4 +33,4 @@ export const activate = async (): Promise<void> => {
 
 export const deactivate = (): void => {}
 
-await activate()
+activate()
